@@ -23,6 +23,24 @@ who pins a release gets the fix.
 - If you can, **a program that uses it** (yours, or a small one in
   `examples/`), so others have something to copy from.
 
+## Keys every program shares
+
+So that someone moving between PicoCalc programs doesn't have to remember
+each one's way out, programs built with picocalc-extras keep to these:
+
+| Key | Does |
+|---|---|
+| **Ctrl+Esc** | Quits, back to the shell, in every program. If there's unsaved work, ask first. |
+| **Esc** | Also quits, in a program that has no other use for Esc. A program that needs Esc itself (a terminal, an editor, an emulator) keeps it, and Ctrl+Esc is the way out. |
+| **Shift+F5** | A screenshot to `/screenshots` (`lcd_screenshot()` in `screenshot/`). The keyboard sends it as `KEY_F10`. |
+
+The program's help or status line says it the same way:
+`Ctrl+Esc: quit   Shift+F5: screenshot`. A game's own quit command
+(Adventure's QUIT, say) stays as well. The PicoCalc's keyboard and a
+Bluetooth keyboard both report Ctrl as a key of its own, so Ctrl+Esc
+needs nothing special to read. (On a PC, Windows takes Ctrl+Esc for its
+Start menu, so in an emulator press it with the on-screen keys.)
+
 ## How to send it
 
 Open a pull request, or an issue first if you'd like to talk it over.
