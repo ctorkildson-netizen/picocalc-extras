@@ -136,7 +136,14 @@ btkbd_init();                                      // Bluetooth on the same radi
 ```
 
 [calcterm](https://github.com/ctorkildson-netizen/calcterm) does this:
-telnet over Wi-Fi with a Bluetooth keyboard.
+telnet and SSH over Wi-Fi with a Bluetooth keyboard.
+
+While Wi-Fi is joined, Bluetooth keeps out of its way by itself: it no
+longer calls a paired classic keyboard that isn't there (each call holds
+the radio for about five seconds, long enough for Wi-Fi to lose packets
+and a session to stall), and it listens for BLE devices less often. A
+classic keyboard reconnects when a key on it is pressed; a BLE one may
+take a second or so longer than without Wi-Fi.
 
 The mouse: `btkbd_mouse(&dx, &dy, &wheel, &buttons)` gives how far it has
 moved since the last call, and the buttons held now (bit 0 left, 1 right,
