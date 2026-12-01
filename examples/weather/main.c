@@ -291,7 +291,7 @@ static int run(void)
 int main(void)
 {
 	picocalc_init();
-	printf("\033[2J\033[Hweather 1.0\n\n");
+	printf("\033[?25l\033[2J\033[Hweather 1.0\n\n");	/* no cursor: nothing here is typed */
 	read_settings();
 	read_args();
 	if (!place[0]) {
