@@ -28,3 +28,12 @@
 [submodule "examples/sshprobe/modules/libssh2"]
 	path = examples/sshprobe/modules/libssh2
 	url = https://github.com/libssh2/libssh2.git
+[submodule "examples/weather/modules/picocalc-text-starter"]
+	path = examples/weather/modules/picocalc-text-starter
+	url = https://github.com/BlairLeduc/picocalc-text-starter
+[submodule "examples/weather/modules/picocalc-shell"]
+	path = examples/weather/modules/picocalc-shell
+	url = https://github.com/BlairLeduc/picocalc-shell.git
+[submodule "examples/weather/modules/jsmn"]
+	path = examples/weather/modules/jsmn
+	url = https://github.com/zserge/jsmn.git

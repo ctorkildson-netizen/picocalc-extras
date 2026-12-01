@@ -144,15 +144,17 @@ net_conn *net_dial(const char *host, uint16_t port, net_progress progress, void 
 	cyw43_arch_lwip_begin();
 	net_conn *c = take();
 	struct tcp_pcb *p = c ? tcp_new_ip_type(IPADDR_TYPE_V4) : NULL;
+	err_t e = ERR_OK;
 	if (p) {
 		attach(c, p);
-		if (tcp_connect(p, &ip, port, on_connected) != ERR_OK) { tcp_abort(p); c->pcb = NULL; }
+		if ((e = tcp_connect(p, &ip, port, on_connected)) != ERR_OK) { tcp_abort(p); c->pcb = NULL; }
 	}
 	bool ok = c && c->pcb;
 	if (c && !ok) c->used = false;
 	cyw43_arch_lwip_end();
 	if (!c) { snprintf(why, n, "No connection free (all %d in use)", PICOCALC_NET_CONNS); return NULL; }
-	if (!ok) { snprintf(why, n, "Out of memory for a connection"); return NULL; }
+	if (!p) { snprintf(why, n, "Out of memory for a connection"); return NULL; }
+	if (!ok) { snprintf(why, n, "Couldn't connect to %s (lwIP error %d)", host, (int)e); return NULL; }
 
 	char msg[96];
 	snprintf(msg, sizeof msg, "Connecting to %.40s, port %u...", ipaddr_ntoa(&ip), port);
