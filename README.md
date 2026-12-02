@@ -23,6 +23,7 @@ word processor.
 | [`http/`](http/) | One HTTP GET over net/'s TCP, for public data such as forecasts, with **weather** as its example: `weather`, `weather paris` or `weather -m 95814`, which also shows how a program takes the PicoCalc shell's arguments (shell 1.3) |
 | [`ssh/`](ssh/) | SSH for programs on a Pico 2 W: libssh2 with Mbed TLS over net/'s connections, with **sshprobe**, which logs in and runs a command, as its example |
 | [`fatfs/`](fatfs/) | The SD card's file system (ChaN's FatFs from the Pico SDK) built the way Blair Leduc's picocalc-text-starter wants it, as one CMake library |
+| [`examples/stackguard/`](examples/stackguard/) | The Pico SDK's stack guard on a PicoCalc: two build settings and a fault handler that turn a stack overflow's black screen into a **STACK OVERFLOW** message |
 | [`HOWTO.md`](HOWTO.md) | How to use the picker and the decoders in your own program, with an example |
 
 ## Using a piece in your program

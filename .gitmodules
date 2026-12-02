@@ -37,3 +37,9 @@
 [submodule "examples/weather/modules/jsmn"]
 	path = examples/weather/modules/jsmn
 	url = https://github.com/zserge/jsmn.git
+[submodule "examples/stackguard/modules/picocalc-text-starter"]
+	path = examples/stackguard/modules/picocalc-text-starter
+	url = https://github.com/BlairLeduc/picocalc-text-starter
+[submodule "examples/stackguard/modules/picocalc-shell"]
+	path = examples/stackguard/modules/picocalc-shell
+	url = https://github.com/BlairLeduc/picocalc-shell.git
