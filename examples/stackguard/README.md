@@ -35,5 +35,5 @@ On a PicoCalc it stops at **7 calls deep**, not the 15 that 4 KB / 256 bytes
 suggests: `printf()` needs over a kilobyte of stack while it runs. Library
 calls spend stack you never see in your own code.
 
-**Test this on the real PicoCalc.** PicoCalcEmu 1.5.6 doesn't model MSPLIM:
-there the same program runs through all of RAM before anything stops it.
+PicoCalcEmu models MSPLIM from version 1.5.20 and stops at 7 calls too;
+before that (1.5.6, say) the program ran through all of RAM in the emulator.
