@@ -24,6 +24,8 @@ word processor.
 | [`ssh/`](ssh/) | SSH for programs on a Pico 2 W: libssh2 with Mbed TLS over net/'s connections, with **sshprobe**, which logs in and runs a command, as its example |
 | [`fatfs/`](fatfs/) | The SD card's file system (ChaN's FatFs from the Pico SDK) built the way Blair Leduc's picocalc-text-starter wants it, as one CMake library |
 | [`examples/stackguard/`](examples/stackguard/) | The Pico SDK's stack guard on a PicoCalc: two build settings and a fault handler that turn a stack overflow's black screen into a **STACK OVERFLOW** message |
+| [`examples/toshell/`](examples/toshell/) | Straight back to the shell: copied in BOOTSEL, it takes the place of a program with no way out |
+| [`examples/keytest/`](examples/keytest/) | Every key event as it arrives, from the PicoCalc's keyboard and a Bluetooth keyboard side by side |
 | [`HOWTO.md`](HOWTO.md) | How to use the picker and the decoders in your own program, with an example |
 
 ## Using a piece in your program
