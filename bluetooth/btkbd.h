@@ -7,9 +7,9 @@
  * form as the PicoCalc's own keyboard gives them from sb_read_keyboard():
  * (state << 8) | code, with KEY_STATE_PRESSED or KEY_STATE_RELEASED and the
  * codes in the text starter's keyboard.h. Ctrl, Shift and Alt come as
- * their own presses and releases (KEY_MOD_CTRL and so on), letters in
- * lower case, other characters already shifted -- just as the PicoCalc
- * sends them -- so a program can mix the two keyboards in one loop.
+ * their own presses and releases (KEY_MOD_CTRL and so on), and every
+ * character already shifted (capitals with Shift held) -- just as the
+ * PicoCalc sends them -- so a program can mix the two keyboards in one loop.
  *
  * Linked with bluetooth.cmake, the keys also come out of sb_read_keyboard(),
  * after the PicoCalc's own, so a program that reads the keyboard through

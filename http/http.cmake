@@ -1,0 +1,21 @@
+# http.cmake -- one HTTP GET for a program on a PicoCalc with a Pico 2 W
+# (see http/README.md). Needs net/ first:
+#
+#   include(path/to/picocalc-extras/net/net.cmake)
+#   picocalc_net(path/to/picocalc-shell)
+#   include(path/to/picocalc-extras/http/http.cmake)
+#   picocalc_http()
+#   target_link_libraries(myprogram picocalc_http picocalc_net ...)
+set(PICOCALC_HTTP_DIR ${CMAKE_CURRENT_LIST_DIR})
+function(picocalc_http)
+    if (TARGET picocalc_http)
+        return()
+    endif()
+    if (NOT TARGET picocalc_net)
+        message(FATAL_ERROR "http.cmake: call picocalc_net() first (HTTP goes over net/'s TCP)")
+    endif()
+    add_library(picocalc_http INTERFACE)
+    target_sources(picocalc_http INTERFACE ${PICOCALC_HTTP_DIR}/http.c)
+    target_include_directories(picocalc_http INTERFACE ${PICOCALC_HTTP_DIR})
+    target_link_libraries(picocalc_http INTERFACE picocalc_net)
+endfunction()

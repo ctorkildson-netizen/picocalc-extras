@@ -109,8 +109,9 @@ btkbd_init();        // starts Bluetooth, which then runs in the background
 That's all most programs need. The Bluetooth keyboard's keys come out of
 `sb_read_keyboard()` after the PicoCalc's own (the library links with
 `--wrap=sb_read_keyboard`), in the same form: `(state << 8) | code`, with
-Ctrl, Shift and Alt as presses and releases of their own, letters in lower
-case and other characters already shifted, just as the PicoCalc sends them.
+Ctrl, Shift and Alt as presses and releases of their own, and every
+character already shifted (capitals with Shift held), just as the PicoCalc
+sends them.
 So the text starter's keyboard driver, and any code that reads the
 keyboard, gets both keyboards with no other changes.
 

@@ -494,13 +494,15 @@ uint16_t __wrap_sb_read_keyboard(void)
 	return btkbd_read();
 }
 
-/* HID usage (page 7) to PicoCalc code: letters lower case, the rest as the
-   PicoCalc's keyboard sends them; 0 for keys it doesn't have */
+/* HID usage (page 7) to PicoCalc code, as the PicoCalc's own keyboard sends
+   it: a capital with Shift held (the keyboard chip shifts letters itself, and
+   programs that read its codes directly, such as Blair Leduc's Rogue, rely on
+   that), the rest shifted too; 0 for keys it doesn't have */
 static uint8_t code_of(uint8_t u, bool shift)
 {
 	static const char plain[] = "1234567890", shifted[] = "!@#$%^&*()";
 	static const char sym[] = "-=[]\\#;'`,./", sym_s[] = "_+{}|~:\"~<>?";
-	if (u >= 0x04 && u <= 0x1D) return (uint8_t)('a' + u - 0x04);
+	if (u >= 0x04 && u <= 0x1D) return (uint8_t)((shift ? 'A' : 'a') + u - 0x04);
 	if (u >= 0x1E && u <= 0x27) return (uint8_t)(shift ? shifted[u - 0x1E] : plain[u - 0x1E]);
 	if (u >= 0x2D && u <= 0x38) return (uint8_t)(shift ? sym_s[u - 0x2D] : sym[u - 0x2D]);
 	if (u >= 0x3A && u <= 0x43) {		/* F1-F10 */

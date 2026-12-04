@@ -20,8 +20,12 @@ word processor.
 | [`bluetooth/`](bluetooth/) | A Bluetooth keyboard, mouse and gamepad for programs on a Pico 2 W, and **btpair**, which pairs them: the keyboard's keys come through the normal keyboard reads, so most programs need only one line |
 | [`images/`](images/) | JPEG, PNG and BMP decoders that fit a picture to a frame, plus a PC harness for testing them |
 | [`net/`](net/) | Wi-Fi from `/ntp/ntp.cfg`, TCP connections (out, and in for a server), name lookups, ping and the time, for programs on a Pico 2 W, with a ping program as its example |
+| [`http/`](http/) | One HTTP GET over net/'s TCP, for public data such as forecasts, with **weather** as its example: `weather`, `weather paris` or `weather -m 95814`, which also shows how a program takes the PicoCalc shell's arguments (shell 1.3) |
 | [`ssh/`](ssh/) | SSH for programs on a Pico 2 W: libssh2 with Mbed TLS over net/'s connections, with **sshprobe**, which logs in and runs a command, as its example |
 | [`fatfs/`](fatfs/) | The SD card's file system (ChaN's FatFs from the Pico SDK) built the way Blair Leduc's picocalc-text-starter wants it, as one CMake library |
+| [`examples/stackguard/`](examples/stackguard/) | The Pico SDK's stack guard on a PicoCalc: two build settings and a fault handler that turn a stack overflow's black screen into a **STACK OVERFLOW** message |
+| [`examples/toshell/`](examples/toshell/) | Straight back to the shell: copied in BOOTSEL, it takes the place of a program with no way out |
+| [`examples/keytest/`](examples/keytest/) | Every key event as it arrives, from the PicoCalc's keyboard and a Bluetooth keyboard side by side |
 | [`HOWTO.md`](HOWTO.md) | How to use the picker and the decoders in your own program, with an example |
 
 ## Using a piece in your program
