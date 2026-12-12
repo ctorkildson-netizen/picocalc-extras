@@ -1,0 +1,60 @@
+name: Programs
+
+# Builds every ready-to-run program (scripts/build-programs.sh) and, when a
+# release is published, attaches them to it with their MD5 sums, so "the
+# latest release" always has them. On a pull request it only builds, as a
+# check. Run it by hand from the Actions tab to attach them to an older tag.
+on:
+  release:
+    types: [published]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build and attach to, e.g. v2.7"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  PICO_SDK_TAG: "2.3.1"
+
+jobs:
+  programs:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Which tag
+        id: tag
+        run: echo "tag=${{ github.event.release.tag_name || inputs.tag }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.tag.outputs.tag || github.ref }}
+          submodules: recursive
+
+      - name: Install the ARM toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
+
+      - name: The Pico SDK
+        run: |
+          git clone -q --depth 1 --branch "$PICO_SDK_TAG" https://github.com/raspberrypi/pico-sdk "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --depth 1 -q
+
+      - name: Build the programs
+        run: scripts/build-programs.sh "$RUNNER_TEMP/pico-sdk" "$RUNNER_TEMP/programs"
+
+      - name: Attach them to the release
+        if: steps.tag.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ steps.tag.outputs.tag }}" "$RUNNER_TEMP"/programs/*.uf2 "$RUNNER_TEMP/programs/MD5SUMS.txt" --clobber
+
+      - name: Keep them with the run
+        if: steps.tag.outputs.tag == ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: programs
+          path: ${{ runner.temp }}/programs/

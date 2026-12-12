@@ -28,6 +28,10 @@ word processor.
 | [`examples/keytest/`](examples/keytest/) | Every key event as it arrives, from the PicoCalc's keyboard and a Bluetooth keyboard side by side |
 | [`HOWTO.md`](HOWTO.md) | How to use the picker and the decoders in your own program, with an example |
 
+## Ready-made programs
+
+Every [release](https://github.com/ctorkildson-netizen/picocalc-extras/releases) has the programs built from it attached, ready to copy into `/pico2-apps/` on the card: btpair, toshell, keytest, ping, weather and sshprobe, with `MD5SUMS.txt` to check them against. They're built and attached by the [Programs workflow](.github/workflows/programs.yml) when a release is published; `scripts/build-programs.sh` does the same on a PC.
+
 ## Using a piece in your program
 
 Add the repository as a git submodule, pinned to a release, then bring in
@@ -38,7 +42,7 @@ drivers:
 
 ```sh
 git submodule add https://github.com/ctorkildson-netizen/picocalc-extras modules/picocalc-extras
-git -C modules/picocalc-extras checkout v2.3     # the latest release
+git -C modules/picocalc-extras checkout v2.7     # the latest release
 ```
 
 ```cmake
