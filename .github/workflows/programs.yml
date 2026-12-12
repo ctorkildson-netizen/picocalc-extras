@@ -33,6 +33,15 @@ jobs:
           ref: ${{ steps.tag.outputs.tag || github.ref }}
           submodules: recursive
 
+      # An older tag may not have the build script yet: use this workflow's own.
+      - uses: actions/checkout@v6
+        with:
+          path: .workflow
+          sparse-checkout: scripts
+
+      - name: Use this workflow's build script
+        run: mkdir -p scripts && cp .workflow/scripts/build-programs.sh scripts/
+
       - name: Install the ARM toolchain
         run: |
           sudo apt-get update -q
