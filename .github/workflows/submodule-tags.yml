@@ -1,0 +1,63 @@
+name: Submodule releases
+
+# Once a week, looks for new release tags of the submodules and opens a pull
+# request for each one (scripts/submodule-tags.py), then starts the build on
+# that branch as its check. Submodules pinned to a plain commit are left
+# alone. Run it by hand from the Actions tab to look straight away.
+#
+# Other repositories use it too, with a short workflow of their own:
+#
+#   on:
+#     schedule:
+#       - cron: "41 20 * * 1"
+#     workflow_dispatch:
+#   permissions: {contents: write, pull-requests: write, issues: write, actions: write}
+#   jobs:
+#     tags:
+#       uses: ctorkildson-netizen/picocalc-extras/.github/workflows/submodule-tags.yml@main
+#       with:
+#         build_workflow: build.yml
+on:
+  schedule:
+    - cron: "41 20 * * 1"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      build_workflow:
+        description: "The calling repository's build workflow, started on each new branch"
+        type: string
+        default: "-"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  tags:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/checkout@v6
+        with:
+          repository: ctorkildson-netizen/picocalc-extras
+          path: .extras
+          sparse-checkout: scripts
+
+      - name: Look for new releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 .extras/scripts/submodule-tags.py "${{ inputs.build_workflow || 'programs.yml' }}"
+
+      # GitHub switches off a weekly workflow after 60 days without a commit
+      # in the repository; switching it on again each week resets that.
+      - name: Keep the weekly run switched on
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$(basename "${GITHUB_WORKFLOW_REF%@*}")/enable"

@@ -3,7 +3,8 @@ name: Programs
 # Builds every ready-to-run program (scripts/build-programs.sh) and, when a
 # release is published, attaches them to it with their MD5 sums, so "the
 # latest release" always has them. On a pull request it only builds, as a
-# check. Run it by hand from the Actions tab to attach them to an older tag.
+# check. Run it by hand from the Actions tab to attach them to an older tag,
+# or with no tag to just build a branch (as the Submodule releases workflow does).
 on:
   release:
     types: [published]
@@ -11,8 +12,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to build and attach to, e.g. v2.7"
-        required: true
+        description: "Release tag to build and attach to, e.g. v2.7 (empty: just build this branch)"
+        required: false
 
 permissions:
   contents: write
