@@ -34,5 +34,5 @@ cmake --build build          # -> build/keytest.uf2
 
 Needs a Pico 2 W. Built on Blair Leduc's
 [picocalc-text-starter](https://github.com/BlairLeduc/picocalc-text-starter)
-v0.17 and [picocalc-shell](https://github.com/BlairLeduc/picocalc-shell)
-v1.3, both submodules pinned to those releases.
+v0.18 and [picocalc-shell](https://github.com/BlairLeduc/picocalc-shell)
+v1.4, both submodules pinned to those releases.

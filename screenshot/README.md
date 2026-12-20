@@ -108,8 +108,9 @@ when the program has the shell and its clock is set, otherwise
 the LCD a row at a time, so it takes a second or so; don't call it from an
 interrupt.
 
-**One limit:** the text starter's `lcd_unblit()` reads the LCD's frame
-memory without allowing for hardware scrolling (which `lcd_blit()` does
-allow for), so if the text driver has scrolled the screen the picture comes
-out rotated by the scroll. Programs that place their text themselves (with
-cursor positioning, as the FTP server does) aren't affected.
+**After scrolling:** up to the text starter v0.17, `lcd_unblit()` read the
+LCD's frame memory without allowing for hardware scrolling, so if the text
+driver had scrolled the screen the picture came out rotated by the scroll.
+v0.18 reads the screen back as it is shown, so a program on v0.18 or later
+gets the screen as you see it. (Programs that place their text themselves,
+with cursor positioning, were never affected.)

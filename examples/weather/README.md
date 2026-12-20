@@ -50,6 +50,6 @@ cmake --build build          ->  build/weather.uf2
 ```
 
 Copy `weather.uf2` to `/pico2-apps/` on the card. Its submodules are Blair
-Leduc's picocalc-text-starter (v0.17) and picocalc-shell (v1.3), and
+Leduc's picocalc-text-starter (v0.18) and picocalc-shell (v1.4), and
 Serge Zaitsev's [jsmn](https://github.com/zserge/jsmn) (v1.1.0, MIT) for
 the JSON.

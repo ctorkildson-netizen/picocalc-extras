@@ -32,5 +32,5 @@ cmake --build build          # -> build/toshell.uf2
 
 Built on Blair Leduc's
 [picocalc-text-starter](https://github.com/BlairLeduc/picocalc-text-starter)
-v0.17 and [picocalc-shell](https://github.com/BlairLeduc/picocalc-shell)
-v1.3 (`picocalc_shell_exit()`), both submodules pinned to those releases.
+v0.18 and [picocalc-shell](https://github.com/BlairLeduc/picocalc-shell)
+v1.4 (`picocalc_shell_exit()`), both submodules pinned to those releases.

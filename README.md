@@ -42,7 +42,7 @@ drivers:
 
 ```sh
 git submodule add https://github.com/ctorkildson-netizen/picocalc-extras modules/picocalc-extras
-git -C modules/picocalc-extras checkout v2.7     # the latest release
+git -C modules/picocalc-extras checkout v2.8     # the latest release
 ```
 
 ```cmake
